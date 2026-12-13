@@ -2,12 +2,17 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import vercel from './vercel.json' with { type: 'json' };
+
+// Same security headers as production, so `npm run preview` catches CSP breakage locally.
+const securityHeaders = Object.fromEntries(vercel.headers[0].headers.map((h) => [h.key, h.value]));
 
 // For GitHub Pages set BASE=/repo-name/ at build time.
 const base = process.env.BASE ?? '/';
 
 export default defineConfig({
   base,
+  preview: { headers: securityHeaders },
   plugins: [
     react(),
     tailwindcss(),
