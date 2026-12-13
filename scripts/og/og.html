@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Rubik; src: url(../../node_modules/@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2) format('woff2'); font-weight: 300 900; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+  @font-face { font-family: Rubik; src: url(../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2) format('woff2'); font-weight: 300 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Rubik, sans-serif; color: #f7f4ee; background: #0e0f13;
+    background-image: radial-gradient(circle at 12% 88%, rgb(255 122 69 / 0.22), transparent 45%),
+                      radial-gradient(circle at 95% 0%, rgb(255 122 69 / 0.08), transparent 40%);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 84px 0 72px; gap: 56px;
+  }
+  .copy { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 40px; }
+  .brand svg { height: 64px; width: auto; }
+  .brand span { font-size: 56px; font-weight: 800; letter-spacing: -0.02em; }
+  h1 { font-size: 66px; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 26px; }
+  h1 em { font-style: normal; color: #ff7a45; }
+  p { font-size: 29px; line-height: 1.45; color: #c9ccd4; max-width: 600px; text-wrap: balance; }
+  .url { margin-top: 38px; font-size: 22px; font-weight: 500; color: #a3a8b5; direction: ltr; text-align: right; }
+  .phone {
+    width: 360px; height: 500px; border-radius: 44px; background: #16181f; border: 2px solid #323746;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8); padding: 22px; display: flex; flex-direction: column; gap: 16px;
+    transform: rotate(-4deg);
+  }
+  .canvas { flex: 1; display: grid; place-items: center; text-align: center; font-size: 50px; font-weight: 700; line-height: 1.12; border-radius: 28px; background: #1b1e27; padding: 18px; }
+  .chips { display: flex; gap: 8px; }
+  .chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #323746; display: grid; place-items: center; font-size: 18px; font-weight: 500; }
+  .speak { height: 64px; border-radius: 20px; background: #ff7a45; color: #1a0b04; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 26px; font-weight: 700; box-shadow: 0 14px 34px -12px #ff7a45; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand">
+      <svg viewBox="72 136 368 300" aria-hidden="true">
+        <path d="M112 136h288a40 40 0 0 1 40 40v152a40 40 0 0 1-40 40H236l-84 68v-68h-40a40 40 0 0 1-40-40V176a40 40 0 0 1 40-40z" fill="#ff7a45"/>
+        <g fill="#1a0b04"><rect x="166" y="228" width="28" height="48" rx="14"/><rect x="214" y="198" width="28" height="108" rx="14"/><rect x="262" y="178" width="28" height="148" rx="14"/><rect x="310" y="214" width="28" height="76" rx="14"/></g>
+      </svg>
+      <span>דברי</span>
+    </div>
+    <h1>כותבים. מראים.<br /><em>משמיעים.</em></h1>
+    <p>תקשורת מהירה בעברית למי שלא מדבר. חינם, בלי הרשמה, עובד גם בלי אינטרנט.</p>
+    <div class="url">dabri-iota.vercel.app</div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="canvas">היי, אני לא יכול/ה לדבר</div>
+    <div class="chips"><span class="chip">תודה רבה</span><span class="chip">כן</span><span class="chip">רגע אחד</span></div>
+    <div class="speak">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg>
+      השמעה
+    </div>
+  </div>
+</body>
+</html>

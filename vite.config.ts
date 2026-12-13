@@ -39,6 +39,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The social share image is only for link-preview crawlers; don't download it to every phone.
+        globIgnores: ['og-image.png'],
         navigateFallback: 'index.html',
       },
     }),
