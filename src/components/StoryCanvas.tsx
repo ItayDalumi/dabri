@@ -72,7 +72,9 @@ export const StoryCanvas = forwardRef<StoryCanvasHandle, Props>(function StoryCa
             onChange={(e) => onChange(e.target.value)}
             placeholder={PLACEHOLDER}
             aria-label="הטקסט להצגה ולהשמעה"
-            dir="auto"
+            // "auto" follows the typed language (Hebrew or English); while empty there is nothing
+            // to detect and browsers fall back to LTR, which put the placeholder's "?" on the wrong side.
+            dir={value ? 'auto' : 'rtl'}
             rows={1}
             spellCheck={false}
             enterKeyHint="enter"
