@@ -8,6 +8,19 @@ export interface TTSVoice {
   isHebrew: boolean;
   /** True when the voice runs on-device (works offline). */
   local: boolean;
+  /** Natural / enhanced / neural voices sound far less robotic. */
+  quality: 'high' | 'standard';
+  /** The voice the app picks automatically when the user hasn't chosen one. */
+  recommended: boolean;
+}
+
+/** Error codes engines reject with, so the UI can explain what went wrong. */
+export type TTSErrorCode = 'no-start' | 'not-allowed' | 'unavailable' | 'failed';
+
+export class TTSError extends Error {
+  constructor(public code: TTSErrorCode, detail?: string) {
+    super(detail ?? code);
+  }
 }
 
 export interface SpeakOptions {

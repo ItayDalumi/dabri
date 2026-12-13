@@ -1,4 +1,4 @@
-import { Pencil } from 'lucide-react';
+import { PencilLine } from 'lucide-react';
 import type { Phrase } from '../store/phrasesStore';
 
 interface Props {
@@ -9,16 +9,16 @@ interface Props {
 
 export function PhrasesBar({ phrases, onPick, onEdit }: Props) {
   return (
-    <nav aria-label="משפטים מהירים" className="relative">
-      <ul className="no-scrollbar flex snap-x gap-2 overflow-x-auto px-3 py-1">
+    <nav aria-label="משפטים מהירים">
+      <ul className="no-scrollbar fade-x flex snap-x scroll-px-3 gap-2 overflow-x-auto px-3 py-1">
         <li className="shrink-0 snap-start">
           <button
             type="button"
             onClick={onEdit}
-            aria-label="עריכת משפטים מהירים"
-            className="grid size-12 place-items-center rounded-2xl border border-dashed border-line text-muted active:scale-95"
+            className="flex h-11 items-center gap-1.5 rounded-full border border-dashed border-line px-3.5 text-[15px] font-medium text-muted transition-transform active:scale-95"
           >
-            <Pencil aria-hidden size={20} />
+            <PencilLine aria-hidden size={18} />
+            עריכה
           </button>
         </li>
         {phrases.map((p) => (
@@ -26,7 +26,8 @@ export function PhrasesBar({ phrases, onPick, onEdit }: Props) {
             <button
               type="button"
               onClick={() => onPick(p)}
-              className="h-12 max-w-[70vw] truncate rounded-2xl bg-surface-2 px-4 text-lg font-semibold text-fg active:scale-95"
+              title={p.text}
+              className="h-11 max-w-[75vw] truncate rounded-full border border-line bg-surface px-4 text-[15px] font-medium text-fg transition-[transform,background-color] duration-150 active:scale-95 active:bg-surface-2 sm:max-w-sm"
             >
               {p.text}
             </button>

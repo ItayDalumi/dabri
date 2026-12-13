@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { RotateCw, X } from 'lucide-react';
 import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { useAutoFitText } from '../hooks/useAutoFitText';
 
@@ -13,11 +13,13 @@ export interface StoryCanvasHandle {
   focusEnd: () => void;
 }
 
+const PLACEHOLDER = 'מה תרצו להגיד?';
+
 export const StoryCanvas = forwardRef<StoryCanvasHandle, Props>(function StoryCanvas(
   { value, onChange, onClear, flipped },
   ref,
 ) {
-  const { boxRef, mirrorRef, fontSize, height } = useAutoFitText(value);
+  const { boxRef, mirrorRef, fontSize, height } = useAutoFitText(value, PLACEHOLDER);
   const taRef = useRef<HTMLTextAreaElement>(null);
 
   useImperativeHandle(ref, () => ({
@@ -30,49 +32,55 @@ export const StoryCanvas = forwardRef<StoryCanvasHandle, Props>(function StoryCa
   }));
 
   return (
-    <section className="relative flex min-h-0 flex-1 flex-col" aria-label="משטח כתיבה">
+    <section
+      aria-label="משטח כתיבה"
+      className="relative mx-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[28px] border border-line bg-canvas shadow-soft"
+    >
+      {/* Status row — stays oriented to the user even when the text is flipped. */}
+      <div className="flex h-14 shrink-0 items-center justify-between px-3">
+        <span className="flex items-center gap-1.5 ps-1 text-sm font-medium text-muted" aria-live="polite">
+          {flipped && (
+            <>
+              <RotateCw aria-hidden size={16} />
+              מוצג לצד השני
+            </>
+          )}
+        </span>
+        {value && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="fade-in flex h-11 items-center gap-1.5 rounded-full bg-surface-2 ps-3 pe-4 text-base font-semibold text-fg transition-transform active:scale-95"
+          >
+            <X aria-hidden size={20} strokeWidth={2.5} />
+            ניקוי
+          </button>
+        )}
+      </div>
+
       <div
-        className={`flex min-h-0 flex-1 items-center justify-center px-5 transition-transform duration-300 ease-out ${
-          // Keep the clear button's corner free: it stays on top even when the text is rotated.
-          flipped ? 'pt-4 pb-[4.5rem]' : 'pt-[4.5rem] pb-4'
-        }`}
+        className="flex min-h-0 flex-1 items-center justify-center px-5 pb-8 transition-transform duration-300 ease-out"
         style={{ transform: flipped ? 'rotate(180deg)' : undefined }}
         onClick={() => taRef.current?.focus()}
       >
         <div ref={boxRef} className="relative flex h-full w-full items-center justify-center">
           {/* Off-screen mirror used to measure the best font size. */}
-          <div
-            ref={mirrorRef}
-            aria-hidden
-            className="story-text pointer-events-none invisible absolute top-0 start-0"
-          />
+          <div ref={mirrorRef} aria-hidden className="story-text pointer-events-none invisible absolute top-0 start-0" />
           <textarea
             ref={taRef}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="כתבו כאן"
+            placeholder={PLACEHOLDER}
             aria-label="הטקסט להצגה ולהשמעה"
             dir="auto"
             rows={1}
             spellCheck={false}
-            autoCapitalize="sentences"
             enterKeyHint="enter"
-            className="story-text story-textarea block max-h-full w-full resize-none bg-transparent text-fg outline-none focus-visible:outline-none"
+            className="story-text story-textarea block max-h-full w-full resize-none overflow-hidden bg-transparent text-fg outline-none focus-visible:outline-none"
             style={{ fontSize, height: height || undefined }}
           />
         </div>
       </div>
-
-      {value && (
-        <button
-          type="button"
-          onClick={onClear}
-          aria-label="ניקוי המסך"
-          className="absolute top-2 end-3 grid size-14 place-items-center rounded-full bg-surface-2 text-fg shadow-lg active:scale-90"
-        >
-          <X aria-hidden size={30} strokeWidth={2.75} />
-        </button>
-      )}
     </section>
   );
 });

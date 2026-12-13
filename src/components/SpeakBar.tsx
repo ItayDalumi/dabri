@@ -10,26 +10,34 @@ interface Props {
 }
 
 export function SpeakBar({ speaking, disabled, unsupported, onSpeak, onStop }: Props) {
-  const label = unsupported ? 'הדפדפן לא תומך בהקראה' : speaking ? 'עצירה' : 'השמעה';
+  const idleLabel = unsupported ? 'הדפדפן לא תומך בהקראה' : disabled ? 'כתבו משהו כדי להשמיע' : 'השמעה';
+  const inactive = !speaking && (disabled || unsupported);
+
   return (
-    <div className="px-3 pt-2 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+    <div className="px-3 pt-1 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
       <button
         type="button"
         onClick={speaking ? onStop : onSpeak}
-        disabled={!speaking && (disabled || unsupported)}
+        disabled={inactive}
         aria-live="polite"
-        className="flex h-[76px] w-full items-center justify-center gap-3 rounded-[28px] bg-accent text-2xl font-black text-on-accent shadow-[0_8px_30px_-10px_var(--accent)] transition-[transform,opacity] duration-150 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none"
+        className={`relative flex h-16 w-full items-center justify-center gap-3 rounded-[20px] text-xl font-bold transition-[transform,background-color,color] duration-150 active:scale-[0.98] ${
+          speaking
+            ? 'bg-fg text-bg'
+            : inactive
+              ? 'bg-surface-2 text-muted'
+              : 'bg-accent text-on-accent shadow-[0_12px_32px_-12px_var(--accent)]'
+        }`}
       >
         {speaking ? (
           <>
             <SpeakingWave />
-            <span>{label}</span>
-            <Square aria-hidden size={24} fill="currentColor" />
+            <span>עצירה</span>
+            <Square aria-hidden size={18} fill="currentColor" strokeWidth={0} />
           </>
         ) : (
           <>
-            <Volume2 aria-hidden size={32} strokeWidth={2.5} />
-            <span>{label}</span>
+            <Volume2 aria-hidden size={26} strokeWidth={2.25} />
+            <span>{idleLabel}</span>
           </>
         )}
       </button>

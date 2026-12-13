@@ -1,3 +1,4 @@
+import { AlertCircle, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NoHebrewVoiceBanner } from './components/NoHebrewVoiceBanner';
 import { PhrasesBar } from './components/PhrasesBar';
@@ -11,9 +12,22 @@ import { useTTSStatus, useVoices } from './hooks/useTTS';
 import { useWakeLock } from './hooks/useWakeLock';
 import { usePhrases, type Phrase } from './store/phrasesStore';
 import { updateSettings, useSettings } from './store/settingsStore';
+import { isIOS } from './lib/platform';
 import { ttsService } from './tts/ttsService';
+import { TTSError } from './tts/types';
 
 type Panel = 'settings' | 'phrases' | 'pro' | null;
+
+function errorMessage(err: unknown): string {
+  const code = err instanceof TTSError ? err.code : 'failed';
+  if (code === 'no-start')
+    return isIOS
+      ? 'לא נשמע קול. ודאו שמתג השקט באייפון כבוי ושהווליום פתוח, ונסו שוב.'
+      : 'לא נשמע קול. בדקו שהווליום פתוח, או בחרו קול אחר בהגדרות.';
+  if (code === 'not-allowed') return 'הדפדפן חסם את ההשמעה. לחצו שוב על השמעה.';
+  if (code === 'unavailable') return 'הדפדפן הזה לא תומך בהקראה. נסו Chrome, Safari או Edge.';
+  return 'ההשמעה נכשלה. נסו שוב או בחרו קול אחר בהגדרות.';
+}
 
 const isOpenEnded = (t: string) => /(…|\.\.\.)\s*$/.test(t);
 
@@ -32,7 +46,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', settings.theme === 'dark' ? '#000000' : '#ffffff');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', settings.theme === 'dark' ? '#0e0f13' : '#f4f1ea');
   }, [settings.theme]);
 
   useEffect(() => {
@@ -41,7 +55,7 @@ export default function App() {
 
   const speak = useCallback((t: string) => {
     setError(null);
-    ttsService.speak(t).catch(() => setError('ההשמעה נכשלה. נסו שוב או בחרו קול אחר בהגדרות.'));
+    ttsService.speak(t).catch((err) => setError(errorMessage(err)));
   }, []);
 
   const stop = useCallback(() => ttsService.stop(), []);
@@ -80,7 +94,7 @@ export default function App() {
   const noHebrew = supported && voices !== null && !voices.some((v) => v.isHebrew) && !settings.hideNoVoiceBanner;
 
   return (
-    <div className="mx-auto flex h-dvh max-w-3xl flex-col">
+    <div className="mx-auto flex h-dvh max-w-2xl flex-col">
       <TopBar
         theme={settings.theme}
         flipped={settings.flipped}
@@ -93,12 +107,17 @@ export default function App() {
 
       <StoryCanvas ref={canvasRef} value={text} onChange={setText} onClear={clear} flipped={settings.flipped} />
 
-      {error && (
-        <p role="alert" className="mx-3 mb-2 rounded-xl bg-surface px-3 py-2 text-danger">
-          {error}
-        </p>
-      )}
-      <PhrasesBar phrases={phraseList} onPick={pickPhrase} onEdit={() => setPanel('phrases')} />
+      <div className="mt-3 space-y-2">
+        {error && (
+          <div role="alert" className="fade-in mx-3 flex items-center gap-2 rounded-2xl border border-danger/40 bg-surface py-1 ps-4 pe-1">
+            <AlertCircle aria-hidden size={20} className="shrink-0 text-danger" />
+            <p className="flex-1 py-2 text-[15px] leading-snug">{error}</p>
+            <button type="button" onClick={() => setError(null)} aria-label="סגירת ההודעה" className="grid size-11 shrink-0 place-items-center rounded-full">
+              <X aria-hidden size={18} />
+            </button>
+          </div>
+        )}
+        <PhrasesBar phrases={phraseList} onPick={pickPhrase} onEdit={() => setPanel('phrases')} />
       <SpeakBar
         speaking={status === 'speaking'}
         disabled={!text.trim()}
@@ -106,6 +125,7 @@ export default function App() {
         onSpeak={() => speak(text)}
         onStop={stop}
       />
+      </div>
 
       <SettingsSheet open={panel === 'settings'} onClose={() => setPanel(null)} settings={settings} />
       <PhrasesEditor open={panel === 'phrases'} onClose={() => setPanel(null)} phrases={phraseList} />
